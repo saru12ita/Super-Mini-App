@@ -19,7 +19,6 @@ enum MiniAppCategory {
 }
 
 //  Model
-
 class MiniApp {
   final String id;
   final String name;

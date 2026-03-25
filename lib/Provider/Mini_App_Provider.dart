@@ -8,7 +8,7 @@ class MiniAppsProvider extends ChangeNotifier {
   String _searchQuery = '';
   MiniAppCategory _selectedCategory = MiniAppCategory.all;
 
-  // ─── Getters ────────────────────────────────────────────────────────────────
+  //  Getters
 
   String get searchQuery => _searchQuery;
   MiniAppCategory get selectedCategory => _selectedCategory;
@@ -59,7 +59,7 @@ class MiniAppsProvider extends ChangeNotifier {
 
   bool get isSearching => _searchQuery.isNotEmpty;
 
-  // ─── Actions ────────────────────────────────────────────────────────────────
+  //  Actions
 
   void setSearchQuery(String query) {
     _searchQuery = query;

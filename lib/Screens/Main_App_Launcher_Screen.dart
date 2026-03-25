@@ -54,7 +54,7 @@ class _MiniAppsLauncherScreenState extends State<MiniAppsLauncherScreen> {
           body: NestedScrollView(
             controller: _scrollController,
             headerSliverBuilder: (_, innerBoxIsScrolled) => [
-              // ── App bar ───────────────────────────────────────────────────
+              //  App bar
               SliverAppBar(
                 pinned: true,
                 floating: true,
@@ -89,7 +89,7 @@ class _MiniAppsLauncherScreenState extends State<MiniAppsLauncherScreen> {
                 ),
               ),
 
-              // ── Category chips ────────────────────────────────────────────
+              //  Category chips
               if (!provider.isSearching)
                 SliverPersistentHeader(
                   pinned: false,
@@ -129,7 +129,7 @@ class _MiniAppsLauncherScreenState extends State<MiniAppsLauncherScreen> {
   }
 }
 
-// ─── Home view (pinned + recent + new + all) ──────────────────────────────────
+//  Home view (pinned + recent + new + all)
 
 class _HomeView extends StatelessWidget {
   final MiniAppsProvider provider;
@@ -158,7 +158,7 @@ class _HomeView extends StatelessWidget {
           if (isFiltered) ...[
             _CategoryListSection(apps: provider.filteredApps, onTap: onAppTap),
           ] else ...[
-            // ── Pinned grid ───────────────────────────────────────────────
+            //  Pinned grid
             if (provider.pinnedApps.isNotEmpty) ...[
               SectionHeader(
                 title: 'Pinned',
@@ -177,7 +177,7 @@ class _HomeView extends StatelessWidget {
               const SizedBox(height: 20),
             ],
 
-            // ── Recently used ─────────────────────────────────────────────
+            //  Recently used
             if (provider.recentApps.isNotEmpty) ...[
               SectionHeader(
                 title: 'Recently used',
@@ -208,14 +208,14 @@ class _HomeView extends StatelessWidget {
               const SizedBox(height: 20),
             ],
 
-            // ── New apps banner ───────────────────────────────────────────
+            //  New apps banner
             if (provider.newApps.isNotEmpty) ...[
               const SectionHeader(title: 'New arrivals'),
               NewAppsBanner(apps: provider.newApps, onTap: onAppTap),
               const SizedBox(height: 20),
             ],
 
-            // ── All apps by category ──────────────────────────────────────
+            //  All apps by category
             const SectionHeader(title: 'All apps'),
             ...provider.appsByCategory.entries.map((entry) {
               return _CategorySection(
@@ -231,7 +231,7 @@ class _HomeView extends StatelessWidget {
   }
 }
 
-// ─── Pinned grid ──────────────────────────────────────────────────────────────
+//  Pinned grid
 
 class _PinnedGrid extends StatelessWidget {
   final List<MiniApp> apps;
@@ -344,7 +344,7 @@ class _CategorySection extends StatelessWidget {
   }
 }
 
-// ─── Filtered category list (when chip selected) ──────────────────────────────
+//  Filtered category list (when chip selected)
 
 class _CategoryListSection extends StatelessWidget {
   final List<MiniApp> apps;
@@ -387,7 +387,7 @@ class _CategoryListSection extends StatelessWidget {
   }
 }
 
-// ─── Search results view ──────────────────────────────────────────────────────
+//  Search results view
 
 class _SearchResultsView extends StatelessWidget {
   final List<MiniApp> apps;
@@ -465,7 +465,7 @@ class _SearchResultsView extends StatelessWidget {
   }
 }
 
-// ─── Sliver delegate for the category bar ─────────────────────────────────────
+//  Sliver delegate for the category bar
 
 class _CategoryBarDelegate extends SliverPersistentHeaderDelegate {
   final Widget child;
